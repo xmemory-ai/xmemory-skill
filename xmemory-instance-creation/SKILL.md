@@ -99,6 +99,10 @@ Choosing "Create <Name>" was the user's approval — do not re-confirm. Then:
    description; if it fails again, write the XMD yourself or suggest the console's guided
    setup. Then `xmemcli instance create --name "<Name>" --schema-file schema.yml`.
 
+   Give every object a `primary_key`: the fields that tell one of its records from another
+   and are stated whenever the thing is mentioned, such as a name or a code. Mark those
+   fields `required: true`; when no single field qualifies, key on a combination that does.
+
    A text field meant to build up over time rather than be overwritten (running notes,
    open next steps) can take a `merge`: `max_length` is required, and optional `rules`
    say how a new value merges into the stored text (e.g. "Drop a step the text says is
