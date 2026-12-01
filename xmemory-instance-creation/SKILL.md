@@ -97,11 +97,13 @@ Choosing "Create <Name>" was the user's approval — do not re-confirm. Then:
    schema.yml`, or author the XMD yourself when you already know the shape; generation is
    a convenience, not a requirement. If generation fails, retry once with a restated
    description; if it fails again, write the XMD yourself or suggest the console's guided
-   setup. Then `xmemcli instance create --name "<Name>" --schema-file schema.yml`.
+   setup.
 
    Give every object a `primary_key`: the fields that tell one of its records from another
    and are stated whenever the thing is mentioned, such as a name or a code. Mark those
    fields `required: true`; when no single field qualifies, key on a combination that does.
+
+   Then `xmemcli instance create --name "<Name>" --schema-file schema.yml`.
 
    A text field meant to build up over time rather than be overwritten (running notes,
    open next steps) can take a `merge`: `max_length` is required, and optional `rules`
