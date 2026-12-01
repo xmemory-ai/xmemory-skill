@@ -80,6 +80,8 @@ Every read and write targets **one** instance. There is no shared pool — choos
 
 Writes take plain language; xmemory maps text onto the instance's schema. Group related facts in one write; for many writes, `write --no-wait` then `write-status`.
 
+A write states the whole key of every record it names, and a create every required field that has no default; an update may leave out what it does not change, but may not clear a required field. A write that breaks this is refused whole and nothing of it is stored; `write-status` reports a `--no-wait` write refused this way as failed. The error names each incomplete record and its fix: state the missing key part or field, or leave that record out, and send the whole write again. Sending it unchanged gets the same answer.
+
 # Citing what you recall
 
 When you rely on a record from this memory, name it and link the read that produced it — responses carry a `console_url`. One link per answer, one for a write; not on every turn.

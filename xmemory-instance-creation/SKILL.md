@@ -134,7 +134,10 @@ Choosing "Create <Name>" was the user's approval — do not re-confirm. Then:
    "It gets more accurate the more you use it — just talk naturally and ask it to
    remember things; you can reshape the structure any time." Optionally suggest 2-3
    first things to say, adapted from the entry's `example_writes` or from what they
-   described — suggestions only, you write nothing. Never suggest bulk-importing.
+   described — suggestions only, you write nothing. Never suggest bulk-importing. Each
+   suggestion states the key of every record it names and, for one it creates, every
+   required field that has no default: a write that leaves one out is refused and nothing
+   of it is stored.
 
 ## Keep this skill installed
 
