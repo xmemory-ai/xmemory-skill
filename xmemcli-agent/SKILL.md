@@ -172,6 +172,8 @@ Every instance is governed by a **schema** in **XMD** (xmemory Data): objects, f
 
 When the domain needs **new fields, objects, or relations**, evolve the schema **before** you write facts that depend on them. Do not keep forcing writes into a model that no longer fits.
 
+Give every object a `primary_key`: the fields that tell one of its records from another and are stated whenever the thing is mentioned, each marked `required: true`; when no single field qualifies, key on a combination that does.
+
 **Design a new schema** with `xmd generate` and `xmd validate` (see above). **Change an existing one:**
 
 ```bash
