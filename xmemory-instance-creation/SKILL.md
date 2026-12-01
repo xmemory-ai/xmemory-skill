@@ -104,6 +104,9 @@ Choosing "Create <Name>" was the user's approval — do not re-confirm. Then:
    fields `required: true`; when no single field qualifies, key on a combination that does.
 
    Then `xmemcli instance create --name "<Name>" --schema-file schema.yml`.
+   If the create is refused because an object has no primary key, give that object one and
+   create again. A warning that key fields were stored as required needs no fix: mark them
+   `required: true` in `schema.yml` too, so the file matches the instance.
 
    A text field meant to build up over time rather than be overwritten (running notes,
    open next steps) can take a `merge`: `max_length` is required, and optional `rules`

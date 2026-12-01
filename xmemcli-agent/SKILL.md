@@ -174,6 +174,8 @@ When the domain needs **new fields, objects, or relations**, evolve the schema *
 
 Give every object a `primary_key`: the fields that tell one of its records from another and are stated whenever the thing is mentioned, each marked `required: true`; when no single field qualifies, key on a combination that does.
 
+A schema create, update or dry run is refused when it adds an object with no `primary_key` or would empty an object's key: give the object a key and run it again. A warning that key fields were stored as required needs no fix; mark them `required: true` in your copy of the schema too.
+
 **Design a new schema** with `xmd generate` and `xmd validate` (see above). **Change an existing one:**
 
 ```bash
