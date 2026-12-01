@@ -80,6 +80,8 @@ Every read and write targets **one** instance. There is no shared pool — choos
 
 Writes take plain language; xmemory maps text onto the instance's schema. Group related facts in one write; for many writes, `write --no-wait` then `write-status`.
 
+A write states the whole key of every record it names, and a create every required field that has no default; an update may leave out what it does not change, but may not clear a required field. A write that breaks this is refused whole and nothing of it is stored; `write-status` reports a `--no-wait` write refused this way as failed. The error names each incomplete record and its fix: state the missing key part or field, or leave that record out, and send the whole write again. Sending it unchanged gets the same answer.
+
 # Citing what you recall
 
 When you rely on a record from this memory, name it and link the read that produced it — responses carry a `console_url`. One link per answer, one for a write; not on every turn.
@@ -171,6 +173,10 @@ wrote.
 Every instance is governed by a **schema** in **XMD** (xmemory Data): objects, fields, relations, primary keys. xmemory is not a bag of text — **reads and writes always follow that schema**. What you write lands on defined objects and fields; what you read comes back structured the same way.
 
 When the domain needs **new fields, objects, or relations**, evolve the schema **before** you write facts that depend on them. Do not keep forcing writes into a model that no longer fits.
+
+Give every object a `primary_key`: the fields that tell one of its records from another and are stated whenever the thing is mentioned, each marked `required: true`; when no single field qualifies, key on a combination that does.
+
+A schema create, update or dry run is refused when it adds an object with no `primary_key` or would empty an object's key: give the object a key and run it again. A warning that key fields were stored as required needs no fix; mark them `required: true` in your copy of the schema too.
 
 **Design a new schema** with `xmd generate` and `xmd validate` (see above). **Change an existing one:**
 

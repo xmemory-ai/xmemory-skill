@@ -97,7 +97,16 @@ Choosing "Create <Name>" was the user's approval — do not re-confirm. Then:
    schema.yml`, or author the XMD yourself when you already know the shape; generation is
    a convenience, not a requirement. If generation fails, retry once with a restated
    description; if it fails again, write the XMD yourself or suggest the console's guided
-   setup. Then `xmemcli instance create --name "<Name>" --schema-file schema.yml`.
+   setup.
+
+   Give every object a `primary_key`: the fields that tell one of its records from another
+   and are stated whenever the thing is mentioned, such as a name or a code. Mark those
+   fields `required: true`; when no single field qualifies, key on a combination that does.
+
+   Then `xmemcli instance create --name "<Name>" --schema-file schema.yml`.
+   If the create is refused because an object has no primary key, give that object one and
+   create again. A warning that key fields were stored as required needs no fix: mark them
+   `required: true` in `schema.yml` too, so the file matches the instance.
 
    A text field meant to build up over time rather than be overwritten (running notes,
    open next steps) can take a `merge`: `max_length` is required, and optional `rules`
@@ -125,7 +134,10 @@ Choosing "Create <Name>" was the user's approval — do not re-confirm. Then:
    "It gets more accurate the more you use it — just talk naturally and ask it to
    remember things; you can reshape the structure any time." Optionally suggest 2-3
    first things to say, adapted from the entry's `example_writes` or from what they
-   described — suggestions only, you write nothing. Never suggest bulk-importing.
+   described — suggestions only, you write nothing. Never suggest bulk-importing. Each
+   suggestion states the key of every record it names and, for one it creates, every
+   required field that has no default: a write that leaves one out is refused and nothing
+   of it is stored.
 
 ## Keep this skill installed
 
