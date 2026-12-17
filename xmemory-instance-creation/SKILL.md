@@ -77,14 +77,17 @@ in "Create <Name>" / "Adjust it".
 the entities, their 2-3 key fields, and the links between them. Only promise supported
 shapes: text, whole numbers, decimals, yes/no (a field may have fixed allowed values);
 dates are text in ISO format; repeated values are a separate linked record, not a list
-field. In the XMD a field may also declare a `format`: a date (read in its day `order`),
-a datetime (`order` and `timezone`) or a time (`timezone`), each stored as ISO 8601; a
-number with its `unit`, `currency`, `decimal` mark or `percent` scale, and `places` on a
-float field only; an id `pattern`; or a phone number's `country`. A top-level `locale`
-(`order`, `decimal`, `timezone`, `country`) fills in what a field's format leaves unset,
-though its `order` skips a field whose description, or its record type's, writes a date
-template or example such as DD/MM/YYYY or 31/12/2026 (words such as "day first" do not
-count: give that field its own `format.order`); a field with no `format`
+field. In the XMD a record type's field may also declare a `format`: a date (read in its
+day `order`), a datetime (`order` and `timezone`) or a time (`timezone`), each stored as
+ISO 8601; a number with its `unit`, `currency`, `decimal` mark or `percent` scale, with
+`places` and the `0-1` percent scale on a float field only; an id `pattern`; or a phone
+number's `country`. A relation's own `fields` (values on a link) take only a `number`
+format, so a date the user wants kept in a set format belongs on a record type, not on
+a link. A top-level `locale` (`order`, `decimal`, `timezone`, `country`) fills in what a
+field's format leaves unset, though its `order` skips a field whose description, or its
+record type's, writes a date template or example such as DD/MM/YYYY or 31/12/2026, or
+whose allowed values list a date only the other day order reads (words such as "day
+first" do not count: give that field its own `format.order`); a field with no `format`
 takes none of it. Present a 3-6 line plain-English summary (entities, key fields, links —
 never raw YAML), ending in "Create <Name>" / "Change something".
 
