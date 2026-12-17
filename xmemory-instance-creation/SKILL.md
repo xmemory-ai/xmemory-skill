@@ -79,8 +79,10 @@ shapes: text, whole numbers, decimals, yes/no (a field may have fixed allowed va
 dates are text in ISO format; repeated values are a separate linked record, not a list
 field. In the XMD a record type's field may also declare a `format`: a date (read in its
 day `order`), a datetime (`order` and `timezone`) or a time (`timezone`), each stored as
-ISO 8601; a number with its `unit`, `currency`, `decimal` mark or `percent` scale, with
-`places` and the `0-1` percent scale on a float field only; an id `pattern`; or a phone
+ISO 8601; a number with its `unit` (mg, g, kg, t, lb, oz, mm, cm, m, km, in, ft, mi, ml,
+l, m3, m2, km2, ha, second, minute, hour, day or week; for any other unit, such as GB,
+declare none and name the unit in the field's description), `currency`, `decimal` mark or
+`percent` scale, with `places` and the `0-1` percent scale on a float field only; an id `pattern`; or a phone
 number's `country`. A relation's own `fields` (values on a link) take only a `number`
 format, so a date the user wants kept in a set format belongs on a record type, not on
 a link. A top-level `locale` (`order`, `decimal`, `timezone`, `country`) fills in what a
@@ -110,7 +112,9 @@ Choosing "Create <Name>" was the user's approval — do not re-confirm. Then:
    description; if it fails again, write the XMD yourself or suggest the console's guided
    setup. Generation keeps no top-level `locale` and may leave out a field's `format`:
    before creating, check the final XMD, generated or your own, against the locale and
-   formats the user agreed, and add what is missing.
+   formats the user agreed, and add what is missing, each `format` with its `kind`. A
+   declared `order` must agree with the field's description and allowed values, or the
+   create is refused: make them say the same day order.
 
    Give every object a `primary_key`: the fields that tell one of its records from another
    and are stated whenever the thing is mentioned, such as a name or a code. Mark those
