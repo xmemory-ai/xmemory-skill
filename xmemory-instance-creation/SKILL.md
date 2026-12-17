@@ -82,8 +82,9 @@ a datetime (`order` and `timezone`) or a time (`timezone`), each stored as ISO 8
 number with its `unit`, `currency`, `decimal` mark or `percent` scale, and `places` on a
 float field only; an id `pattern`; or a phone number's `country`. A top-level `locale`
 (`order`, `decimal`, `timezone`, `country`) fills in what a field's format leaves unset,
-though its `order` never reaches a field whose description, or its record type's, states
-a day order; a field with no `format`
+though its `order` skips a field whose description, or its record type's, writes a date
+template or example such as DD/MM/YYYY or 31/12/2026 (words such as "day first" do not
+count: give that field its own `format.order`); a field with no `format`
 takes none of it. Present a 3-6 line plain-English summary (entities, key fields, links —
 never raw YAML), ending in "Create <Name>" / "Change something".
 
@@ -104,7 +105,9 @@ Choosing "Create <Name>" was the user's approval — do not re-confirm. Then:
    schema.yml`, or author the XMD yourself when you already know the shape; generation is
    a convenience, not a requirement. If generation fails, retry once with a restated
    description; if it fails again, write the XMD yourself or suggest the console's guided
-   setup.
+   setup. Generation keeps no top-level `locale` and may leave out a field's `format`:
+   before creating, check the final XMD, generated or your own, against the locale and
+   formats the user agreed, and add what is missing.
 
    Give every object a `primary_key`: the fields that tell one of its records from another
    and are stated whenever the thing is mentioned, such as a name or a code. Mark those
