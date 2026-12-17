@@ -50,11 +50,12 @@ source of templates — never offer, name or invent an id you did not read from 
 once and reuse the result for the whole interview.
 
 If it is unavailable — the subcommand is unknown to this xmemcli (re-resolve to the latest
-release as the `xmemcli-agent` skill does, `uvx xmemcli@latest`, and try once), the call
-fails, or the list comes back empty — go to (C) and shape a custom instance instead. Say
-nothing to the user about a listing that did not work: they asked for a memory, not a
-status report, and (C) ends in the same place. An auth failure is the one exception,
-because it is the precondition and it stops everything.
+release as the `xmemcli-agent` skill does, `uvx xmemcli@latest`, and try once; when that
+lists them, run every later command of this setup through that same release, the create
+included), the call fails, or the list comes back empty — go to (C) and shape a custom
+instance instead. Say nothing to the user about a listing that did not work: they asked
+for a memory, not a status report, and (C) ends in the same place. An auth failure is the
+one exception, because it is the precondition and it stops everything.
 
 (A) Context granted: analyse the user's normal workflow from what your environment
 actually has. Paraphrase — never quote private material back verbatim — and write
@@ -84,7 +85,8 @@ ISO 8601; a number with its `unit` (mg, g, kg, t, lb, oz, mm, cm, m, km, in, ft,
 l, m3, m2, km2, ha, second, minute, hour, day or week; for any other unit, such as GB,
 declare none and name the unit in the field's description), `currency`, `decimal` mark or
 `percent` scale, with `places` and the `0-1` percent scale on a float field only; an id
-`pattern`; or a phone number's `country`. A relation's own `fields` (values on a link)
+`pattern` of fixed-length runs, such as `TKT-\d{6}` (an id whose length varies stays
+plain text); or a phone number's `country`. A relation's own `fields` (values on a link)
 take only a `number` format, so a date the user wants kept in a set format belongs on a
 record type, not on a link. A top-level `locale` (`order`, `decimal`, `timezone`,
 `country`) fills in what a field's format leaves unset, though its `order` skips a field
