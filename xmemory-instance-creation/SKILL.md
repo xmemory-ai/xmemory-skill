@@ -77,8 +77,15 @@ in "Create <Name>" / "Adjust it".
 the entities, their 2-3 key fields, and the links between them. Only promise supported
 shapes: text, whole numbers, decimals, yes/no (a field may have fixed allowed values);
 dates are text in ISO format; repeated values are a separate linked record, not a list
-field. Present a 3-6 line plain-English summary (entities, key fields, links — never raw
-YAML), ending in "Create <Name>" / "Change something".
+field. In the XMD a field may also declare a `format`: a date (read in its day `order`),
+a datetime (`order` and `timezone`) or a time (`timezone`), each stored as ISO 8601; a
+number with its `unit`, `currency`, `decimal` mark or `percent` scale, and `places` on a
+float field only; an id `pattern`; or a phone number's `country`. A top-level `locale`
+(`order`, `decimal`, `timezone`, `country`) fills in what a field's format leaves unset,
+though its `order` never reaches a field whose description, or its record type's, states
+a day order; a field with no `format`
+takes none of it. Present a 3-6 line plain-English summary (entities, key fields, links —
+never raw YAML), ending in "Create <Name>" / "Change something".
 
 ## TURN 3 — create, set up, close
 
